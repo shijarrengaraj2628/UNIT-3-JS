@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Object Practical Usage</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eef2ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Object Practical Usage - Student Details</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="number" id="mark" placeholder="Enter Mark">
+<br>
+
+<button onclick="createStudent()">Create Student</button>
+<button onclick="showResult()">Show Result</button>
+
+<div id="output"></div>
+
+<script>
+
+let student;  // Object variable
+
+// Create Object with user input
+function createStudent() {
+
+    let name = document.getElementById("name").value;
+    let mark = Number(document.getElementById("mark").value);
+
+    student = {
+        name: name,
+        mark: mark,
+        getGrade: function() {
+
+            if (this.mark >= 90) return "A";
+            else if (this.mark >= 75) return "B";
+            else if (this.mark >= 50) return "C";
+            else return "Fail";
+        }
+    };
+
+    document.getElementById("output").innerHTML =
+        "Student Object Created Successfully!";
+}
+
+// Access Object + Method
+function showResult() {
+
+    document.getElementById("output").innerHTML =
+        "Name: " + student.name + "<br>" +
+        "Mark: " + student.mark + "<br>" +
+        "Grade: " + student.getGrade();
+}
+
+</script>
+
+</body>
+</html>

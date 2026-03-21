@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AquaNest | Water Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+color:white;
+}
+
+/* WAVE BACKGROUND */
+
+#waveCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+/* === WAVE BACKGROUND === */
+
+#waveCanvas {
+position: fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#001f3f;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:bold;
+color:#4fc3f7;
+}
+
+.logo img{
+width:40px;
+height:40px;
+border-radius:8px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:600;
+}
+
+.nav-links a:hover{
+color:#4fc3f7;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:40px;
+color:black;
+font-weight:bold;
+}
+
+/* BANNER */
+
+.banner{
+width:80%;
+max-width:650px;
+display:block;
+margin:0 auto 30px auto;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.banner:hover{
+transform:scale(1.05);
+}
+
+/* CONTAINER */
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+}
+
+/* FORM BOX */
+
+.formBox{
+background:linear-gradient(145deg, rgba(245,251,255,0.9), rgba(214,240,255,0.9));
+padding:30px;
+border-radius:25px;
+color:#003366;
+box-shadow:
+8px 8px 20px rgba(0,0,0,0.25),
+-5px -5px 15px rgba(255,255,255,0.7);
+max-width:450px;
+margin:30px auto;
+}
+
+input{
+padding:10px;
+margin:6px;
+width:90%;
+border-radius:10px;
+border:1px solid #b3e0ff;
+}
+
+button{
+padding:10px 18px;
+border:none;
+background:#0072ff;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* RECORD GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:white;
+color:black;
+padding:12px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* CHART */
+
+/* CHART */
+
+.chartBox{
+width:95%;
+max-width:1100px;
+margin:50px auto;
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+text-align:center;
+}
+
+.chartBox h3{
+color:#003366;
+margin-bottom:15px;
+}
+
+.chartBox canvas{
+width:100% !important;
+height:420px !important;
+background:white;
+border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+background:#000d1a;
+padding:60px 20px;
+margin-top:60px;
+color:white;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+width:90%;
+margin:auto;
+}
+
+.footer-box h3{
+color:#4fc3f7;
+margin-bottom:15px;
+}
+
+.footer-box a{
+display:block;
+color:#ddd;
+text-decoration:none;
+margin:6px 0;
+}
+
+.footer-box a:hover{
+color:#4fc3f7;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:40px;
+border-top:1px solid #333;
+padding-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+<!-- WATER WAVE CANVAS -->
+<canvas id="waveCanvas"></canvas>
+
+
+<nav>
+
+<div class="logo">
+<img src="AquaNest_Water_Management_Logo.jpg">
+AquaNest
+</div>
+
+<div class="nav-links">
+<a href="AQUANEST.html">Home</a>
+<a href="Aquanest form.html">Form</a>
+<a><strong>Table</strong></a>
+<a href="aquanest contact.html">Contact</a>
+<a href="Auanest tips.html">Tips</a>
+</div>
+
+</nav>
+
+<header>
+<h1>📊 AquaNest Water Tracker</h1>
+<p>Track and Analyse Daily Water Usage</p>
+</header>
+
+<img src="water uasage image 2.png" class="banner">
+
+<div class="container">
+
+<div class="formBox">
+
+<h3>Add Daily Update</h3>
+
+<input type="date" id="date"><br>
+
+<input type="number" id="homeWater" placeholder="Home Water (L)"><br>
+<input type="number" id="officeWater" placeholder="Office Water (L)"><br>
+<input type="number" id="industryWater" placeholder="Industry Water (L)"><br>
+<input type="number" id="labWater" placeholder="Lab Water (L)"><br>
+<input type="number" id="apartmentWater" placeholder="Apartment Water (L)"><br>
+
+<button onclick="addData()">Add Update</button>
+
+</div>
+<div style="text-align:center;margin:20px;">
+
+<select id="areaFilter" onchange="filterArea()" 
+style="padding:8px;border-radius:8px;">
+
+<option value="All">🌍 All Areas</option>
+<option value="Home">🏠 Home</option>
+<option value="Office">🏢 Office</option>
+<option value="Industry">🏭 Industry</option>
+<option value="Lab">🧪 Lab</option>
+<option value="Apartment">🏬 Apartment</option>
+
+</select>
+
+<button onclick="downloadReport()" 
+style="margin-left:10px;padding:8px 15px;background:#28a745;border:none;color:white;border-radius:8px;">
+⬇ Download Report
+</button>
+
+</div>
+<h3 style="text-align:center;margin-top:20px;">Previous Updates</h3>
+
+<div id="records" class="grid"></div>
+
+<div class="chartBox">
+<h3>Water Usage Comparison</h3>
+<canvas id="compareChart"></canvas>
+</div>
+
+<div class="chartBox">
+<h3>Water Usage Trend</h3>
+<canvas id="lineChart"></canvas>
+</div>
+
+</div>
+
+<script>
+function filterArea(){
+
+let area=document.getElementById("areaFilter").value;
+
+if(area==="All"){
+showRecords();
+drawCharts();
+return;
+}
+
+let filtered=data.filter(d=>d.area===area);
+
+let div=document.getElementById("records");
+div.innerHTML="";
+
+let dates=[...new Set(filtered.map(d=>d.date))];
+
+dates.forEach(date=>{
+
+let record=filtered.find(d=>d.date===date);
+
+div.innerHTML+=`
+
+<div class="card">
+
+<b>${date}</b><br><br>
+
+${area} : ${record?record.water:0} L
+
+</div>
+
+`;
+
+});
+
+}
+
+/* LOCAL STORAGE */
+
+let data=JSON.parse(localStorage.getItem("waterData"))||[];
+
+function addData(){
+
+let date=document.getElementById("date").value;
+
+let home=Number(document.getElementById("homeWater").value);
+let office=Number(document.getElementById("officeWater").value);
+let industry=Number(document.getElementById("industryWater").value);
+let lab=Number(document.getElementById("labWater").value);
+let apartment=Number(document.getElementById("apartmentWater").value);
+
+if(!date){
+alert("Select date");
+return;
+}
+
+/* SAME DATE UPDATE */
+
+data=data.filter(d=>d.date!==date);
+
+data.push({area:"Home",water:home,date});
+data.push({area:"Office",water:office,date});
+data.push({area:"Industry",water:industry,date});
+data.push({area:"Lab",water:lab,date});
+data.push({area:"Apartment",water:apartment,date});
+
+localStorage.setItem("waterData",JSON.stringify(data));
+
+location.reload();
+
+}
+
+/* SHOW RECORDS */
+
+function showRecords(){
+
+let div=document.getElementById("records");
+div.innerHTML="";
+
+let dates=[...new Set(data.map(d=>d.date))];
+
+dates.forEach(date=>{
+
+let home=data.find(d=>d.date===date && d.area==="Home");
+let office=data.find(d=>d.date===date && d.area==="Office");
+let industry=data.find(d=>d.date===date && d.area==="Industry");
+let lab=data.find(d=>d.date===date && d.area==="Lab");
+let apartment=data.find(d=>d.date===date && d.area==="Apartment");
+
+div.innerHTML+=`
+
+<div class="card">
+
+<b>${date}</b><br><br>
+
+🏠 Home : ${home?home.water:0} L <br>
+🏢 Office : ${office?office.water:0} L <br>
+🏭 Industry : ${industry?industry.water:0} L <br>
+🧪 Lab : ${lab?lab.water:0} L <br>
+🏬 Apartment : ${apartment?apartment.water:0} L
+
+</div>
+
+`;
+
+});
+
+}
+
+/* CHARTS */
+
+function drawCharts(){
+
+let labels=[...new Set(data.map(d=>d.date))];
+
+let getData=(area)=>labels.map(date=>{
+let d=data.find(x=>x.date===date && x.area===area);
+return d?d.water:0;
+});
+
+let datasets=[
+{label:"Home",data:getData("Home"),backgroundColor:"#4da3ff"},
+{label:"Office",data:getData("Office"),backgroundColor:"#ff6b6b"},
+{label:"Industry",data:getData("Industry"),backgroundColor:"#ffa500"},
+{label:"Lab",data:getData("Lab"),backgroundColor:"#00cc99"},
+{label:"Apartment",data:getData("Apartment"),backgroundColor:"#9933ff"}
+];
+
+new Chart(document.getElementById("compareChart"),{
+type:"bar",
+data:{labels:labels,datasets:datasets},
+options:{
+scales:{
+y:{
+beginAtZero:true,
+ticks:{
+stepSize:50
+}
+}
+}
+}
+});
+
+new Chart(document.getElementById("lineChart"),{
+type:"line",
+data:{labels:labels,datasets:datasets},
+options:{
+scales:{
+y:{
+beginAtZero:true,
+ticks:{
+stepSize:50
+}
+}
+}
+}
+});
+
+}
+
+showRecords();
+drawCharts();
+
+</script>
+
+<!-- FOOTER SAME -->
+
+
+
+<footer>
+<div class="footer-container">
+
+<div class="footer-box">
+<h3>AquaNest</h3>
+<p>
+AquaNest is a smart water management system designed to help users monitor
+water usage, reduce wastage and promote sustainable water practices.
+</p>
+</div>
+
+<div class="footer-box">
+<h3>Navigation</h3>
+<a href="AQUANEST.html"> Home</a>
+<a href="#"> Form</a>
+<a href="aquanest table.html">Table</a>
+<a href="aquanest contact.html"> Contact</a>
+<a href="Auanest tips.html">Tips & Guidance</a>
+</div>
+
+<div class="footer-box">
+<h3>Features</h3>
+<p>💧 Real-time Water Monitoring</p>
+<p>📊 Smart Usage Reports</p>
+<p>⚠ Water Wastage Alerts</p>
+<p>🌱 Water Saving Tips</p>
+<p>📈 User Friendly Dashboard</p>
+</div>
+
+<div class="footer-box">
+<h3>Follow Us</h3>
+<a href="https://instagram.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" style="width:30px"></a>
+
+<a href="https://facebook.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" style="width:30px"></a>
+
+<a href="https://linkedin.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" style="width:30px"></a>
+</div>
+
+<div class="footer-box">
+<h3>Contact</h3>
+<p>📞 +91 9043992628</p>
+<p>✉ shijarrengaraj2628@gmail.com</p>
+<p>📍 Chennai, Tamil Nadu, India</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 AquaNest Water Management | All Rights Reserved</p>
+</div>
+
+</footer>
+<script>
+function downloadReport(){
+
+let area=document.getElementById("areaFilter").value;
+
+if(area==="All"){
+alert("Please select area");
+return;
+}
+
+let filtered=data.filter(d=>d.area===area);
+
+if(filtered.length===0){
+alert("No data available");
+return;
+}
+
+let csv="Date,"+area+" Water (L)\n";
+
+filtered.forEach(d=>{
+csv+=d.date+","+d.water+"\n";
+});
+
+let blob=new Blob([csv],{type:"text/csv"});
+let url=URL.createObjectURL(blob);
+
+let a=document.createElement("a");
+a.href=url;
+a.download=area+"_Water_Report.csv";
+
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+
+}
+// === WAVE BACKGROUND (SLOW & SOFT COLORS) ===
+const canvas = document.getElementById('waveCanvas');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+let waves = [
+  { y: height * 0.5, amplitude: 15, wavelength: 250, speed: 0.005, offset: 0, color: 'rgba(0,150,255,0.1)' },
+  { y: height * 0.55, amplitude: 20, wavelength: 300, speed: 0.003, offset: 0, color: 'rgba(0,100,220,0.15)' },
+  { y: height * 0.6, amplitude: 25, wavelength: 350, speed: 0.002, offset: 0, color: 'rgba(0,80,180,0.2)' }
+];
+
+function drawWaves() {
+  ctx.clearRect(0, 0, width, height);
+
+  waves.forEach(wave => {
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+
+    for (let x = 0; x <= width; x++) {
+      let y = wave.y + Math.sin((x / wave.wavelength + wave.offset) * Math.PI * 2) * wave.amplitude;
+      ctx.lineTo(x, y);
+    }
+
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fillStyle = wave.color;
+    ctx.fill();
+
+    wave.offset += wave.speed;
+  });
+
+  requestAnimationFrame(drawWaves);
+}
+
+drawWaves();
+</script>
+</body>
+</html>

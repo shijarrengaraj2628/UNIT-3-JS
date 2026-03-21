@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Basics</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eef2ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #text {
+            margin-top: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 id="heading">DOM Example</h2>
+
+<p id="text">This is original text.</p>
+
+<button onclick="changeText()">Change Text</button>
+<button onclick="changeColor()">Change Color</button>
+<button onclick="hideText()">Hide Text</button>
+
+<script>
+
+function changeText() {
+    document.getElementById("text").innerHTML = "Text Changed using DOM!";
+}
+
+function changeColor() {
+    document.getElementById("heading").style.color = "green";
+}
+
+function hideText() {
+    document.getElementById("text").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Object Basics</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eef2ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>JavaScript Object Basics</h2>
+
+<button onclick="createObject()">Create Object</button>
+<button onclick="accessObject()">Access Properties</button>
+<button onclick="modifyObject()">Modify Property</button>
+
+<div id="output"></div>
+
+<script>
+
+let student;   // declare object variable
+
+// 1️⃣ Create Object
+function createObject() {
+
+    student = {
+        name: "Shija",
+        age: 21,
+        course: "BCA"
+    };
+
+    document.getElementById("output").innerHTML =
+        "Object Created Successfully!";
+}
+
+// 2️⃣ Access Object Properties
+function accessObject() {
+
+    document.getElementById("output").innerHTML =
+        "Name: " + student.name + "<br>" +
+        "Age: " + student["age"] + "<br>" +
+        "Course: " + student.course;
+}
+
+// 3️⃣ Modify Object Property
+function modifyObject() {
+
+    student.age = 22;
+
+    document.getElementById("output").innerHTML =
+        "Updated Age: " + student.age;
+}
+
+</script>
+
+</body>
+</html>

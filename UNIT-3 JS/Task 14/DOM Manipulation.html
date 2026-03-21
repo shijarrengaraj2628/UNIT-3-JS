@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulations</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eef2ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #container {
+            margin-top: 20px;
+        }
+
+        .item {
+            padding: 5px;
+            margin: 5px;
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>DOM Manipulations Example</h2>
+
+<button onclick="createElement()">Create Element</button>
+<button onclick="changeText()">Change Text</button>
+<button onclick="removeElement()">Remove Element</button>
+
+<div id="container"></div>
+
+<script>
+
+function createElement() {
+
+    let newPara = document.createElement("p");
+    newPara.innerHTML = "New Paragraph Created!";
+    newPara.className = "item";
+
+    document.getElementById("container").appendChild(newPara);
+}
+
+function changeText() {
+
+    let container = document.getElementById("container");
+
+    if (container.firstChild) {
+        container.firstChild.innerHTML = "Text Changed!";
+    }
+}
+
+function removeElement() {
+
+    let container = document.getElementById("container");
+
+    if (container.lastChild) {
+        container.removeChild(container.lastChild);
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Selectors & Methods</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eef2ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        .box {
+            color: darkred;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 id="heading">DOM Selectors Example</h2>
+
+<p class="box">Paragraph 1</p>
+<p class="box">Paragraph 2</p>
+<p>Paragraph 3</p>
+
+<button onclick="selectById()">Select by ID</button>
+<button onclick="selectByClass()">Select by Class</button>
+<button onclick="selectByTag()">Select by Tag</button>
+<button onclick="selectByQuery()">Query Selector</button>
+
+<script>
+
+function selectById() {
+    document.getElementById("heading").innerHTML = "Selected by ID";
+}
+
+function selectByClass() {
+    let elements = document.getElementsByClassName("box");
+    elements[0].style.color = "green";
+    elements[1].style.color = "blue";
+}
+
+function selectByTag() {
+    let paragraphs = document.getElementsByTagName("p");
+    paragraphs[2].innerHTML = "Selected by Tag Name";
+}
+
+function selectByQuery() {
+    document.querySelector("p").style.fontSize = "20px";
+}
+
+</script>
+
+</body>
+</html>

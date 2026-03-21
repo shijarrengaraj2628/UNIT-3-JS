@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Functions</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f8ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>JavaScript Function Declaration & Calling</h2>
+
+<input type="number" id="num1" placeholder="Enter first number">
+<input type="number" id="num2" placeholder="Enter second number">
+<br>
+
+<button onclick="addNumbers()">Add Numbers</button>
+<button onclick="showMessage()">Show Message</button>
+
+<div id="output"></div>
+
+<script>
+
+    // Function Declaration (with parameters)
+    function addNumbers() {
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+
+        let sum = a + b;
+
+        document.getElementById("output").innerHTML = "Sum: " + sum;
+    }
+
+    // Function Declaration (without parameters)
+    function showMessage() {
+        document.getElementById("output").innerHTML = "Function Called Successfully!";
+    }
+
+</script>
+
+</body>
+</html>

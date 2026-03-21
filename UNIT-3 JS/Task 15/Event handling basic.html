@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling Basics</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eef2ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>JavaScript Event Handling Basics</h2>
+
+<button onclick="handleClick()">Click Event</button>
+<br><br>
+
+<input type="text" id="nameInput" placeholder="Type your name" onkeyup="handleKey()">
+<br><br>
+
+<button onmouseover="handleMouse()">Mouse Over Event</button>
+
+<div id="output"></div>
+
+<script>
+
+function handleClick() {
+    document.getElementById("output").innerHTML =
+        "Button Clicked!";
+}
+
+function handleKey() {
+    let name = document.getElementById("nameInput").value;
+    document.getElementById("output").innerHTML =
+        "Typing: " + name;
+}
+
+function handleMouse() {
+    document.getElementById("output").innerHTML =
+        "Mouse Over Button!";
+}
+
+</script>
+
+</body>
+</html>

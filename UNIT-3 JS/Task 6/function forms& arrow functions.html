@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Function Forms & Arrow Functions</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #eef2ff;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Function Forms & Arrow Functions</h2>
+
+<button onclick="normalFunction()">Normal Function</button>
+<button onclick="expressionFunction()">Function Expression</button>
+<button onclick="arrowFunction()">Arrow Function</button>
+
+<div id="output"></div>
+
+<script>
+
+    // 1️⃣ Function Declaration (Normal Function)
+    function normalFunction() {
+        document.getElementById("output").innerHTML =
+            "This is a Normal Function";
+    }
+
+    // 2️⃣ Function Expression
+    const expressionFunction = function() {
+        document.getElementById("output").innerHTML =
+            "This is a Function Expression";
+    }
+
+    // 3️⃣ Arrow Function
+    const arrowFunction = () => {
+        document.getElementById("output").innerHTML =
+            "This is an Arrow Function";
+    }
+
+</script>
+
+</body>
+</html>

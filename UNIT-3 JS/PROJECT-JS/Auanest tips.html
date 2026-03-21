@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AquaNest | Tips & Guidance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+.section img{
+width:350px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+.section img{
+width:350px;
+height:230px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+transition:0.4s;
+cursor:pointer;
+}
+
+.section img:hover{
+transform:scale(1.1);
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+color:white;
+}
+
+/* WAVE BACKGROUND */
+
+#waveCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#001f3f;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:bold;
+color:#4fc3f7;
+}
+
+.logo img{
+width:40px;
+height:40px;
+border-radius:8px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:600;
+}
+
+.nav-links a:hover{
+color:#4fc3f7;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:40px;
+color:black;
+}
+
+header h1{
+font-size:40px;
+}
+
+/* SECTION */
+
+.section{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:60px;
+width:90%;
+margin:80px auto;
+}
+
+.section img{
+width:350px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* NEW TEXT STYLE */
+
+.section-text{
+max-width:500px;
+color:white;
+background:rgba(0,0,0,0.45);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.section-text h2{
+margin-bottom:10px;
+color:#4fc3f7;
+}
+
+.section-text.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* FEATURE BOXES */
+
+.features{
+width:90%;
+margin:60px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+justify-items:center;
+}
+
+.feature-box{
+width:100%;
+padding:20px;
+border-radius:15px;
+background:linear-gradient(135deg,#4fc3f7,#0288d1);
+color:white;
+font-weight:600;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.feature-box:hover{
+transform:translateY(-6px) scale(1.05);
+background:linear-gradient(135deg,#29b6f6,#01579b);
+}
+/* WATER LIFE CYCLE */
+
+.cycle{
+width:600px;
+height:600px;
+margin:100px auto;
+position:relative;
+border-radius:50%;
+border:6px dashed #4fc3f7;
+}
+
+/* cycle items */
+
+.cycle-item{
+position:absolute;
+width:120px;
+height:120px;
+background:white;
+color:#003366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-size:13px;
+font-weight:600;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+padding:10px;
+}
+
+/* positions */
+
+.c1{top:-30px;left:240px;}
+.c2{top:80px;right:-40px;}
+.c3{top:240px;right:-60px;}
+.c4{bottom:80px;right:-40px;}
+.c5{bottom:-30px;left:240px;}
+.c6{bottom:80px;left:-40px;}
+.c7{top:240px;left:-60px;}
+.c8{top:80px;left:-40px;}
+
+/* FOOTER */
+
+footer{
+background:#000d1a;
+padding:60px 20px;
+margin-top:80px;
+color:white;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+width:90%;
+margin:auto;
+}
+
+.footer-box h3{
+color:#4fc3f7;
+margin-bottom:15px;
+}
+
+.footer-box a{
+display:block;
+color:#ddd;
+text-decoration:none;
+margin:6px 0;
+}
+
+.footer-box a:hover{
+color:#4fc3f7;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:40px;
+border-top:1px solid #333;
+padding-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="waveCanvas"></canvas>
+
+<nav>
+
+<div class="logo">
+<img src="AquaNest_Water_Management_Logo.jpg">
+AquaNest
+</div>
+
+<div class="nav-links">
+<a href="AQUANEST.html">Home</a>
+<a href="aquanest form.html">Form</a>
+<a href="aquanest table.html">Table</a>
+<a href="aquanest contact.html">Contact</a>
+<a><strong>Tips & Guidance</strong></a>
+</div>
+
+</nav>
+
+<header>
+
+<h1>💧 Water Usage Tips & Guidance</h1>
+<p style="color:black">
+Smart water management for Homes, Labs, Apartments, Industries and Offices.
+</p>
+
+</header>
+<section style="text-align:center;margin:40px auto;width:80%;">
+
+<h2 style="color:#4fc3f7;margin-bottom:15px;">
+💡 Water Saving Tip of the Day
+</h2>
+
+<div id="dailyTip"
+style="
+background:rgba(0,0,0,0.5);
+padding:20px;
+border-radius:15px;
+font-size:18px;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+">
+Loading tip...
+</div>
+
+</section>
+<!-- IMAGE SECTIONS -->
+
+<section class="section">
+<img src="1000_F_540874736_OO9etYlNbefEoonHSlfj739ObkTisQVG.jpg">
+<div class="section-text">
+<h2>💧 Track Water Usage</h2>
+<p>
+AquaNest helps track water usage in homes, offices, apartments,
+labs and industries. Weekly and monthly reports help users
+understand water consumption and reduce wastage.
+</p>
+</div>
+</section>
+
+<section class="section">
+<img src="OIP.webp">
+<div class="section-text">
+<h2>🚿 Save Water Daily</h2>
+<p>
+Simple daily habits like turning off taps while brushing
+and fixing leaks can save thousands of litres of water.
+</p>
+</div>
+</section>
+
+<section class="section">
+<img src="save-water-for-green-ecology-world-vector-38056896.avif">
+<div class="section-text">
+<h2>🌱 Water Conservation</h2>
+<p>
+Using rainwater harvesting and recycling greywater
+can significantly reduce water demand in urban areas.
+</p>
+</div>
+</section>
+
+<section class="section">
+<img src="save-water-theme-with-earth-and-faucet-vector-6636923.jpg">
+<div class="section-text">
+<h2>🌍 Protect Our Planet</h2>
+<p>
+Water conservation protects rivers, lakes and groundwater.
+Responsible usage ensures future generations
+have access to clean water.
+</p>
+</div>
+</section>
+
+<section class="section">
+<img src="surface-water.jpg">
+<div class="section-text">
+<h2>🏞 Surface Water Resources</h2>
+<p>
+Surface water such as rivers, lakes and reservoirs
+are major sources of freshwater. Sustainable use
+helps maintain ecological balance.
+</p>
+</div>
+</section>
+
+<!-- WATER LIFE CYCLE -->
+
+<h1 style="text-align:center;color:black">💧 Complete Water Life Cycle</h1>
+
+<div class="cycle">
+
+<div class="cycle-item c1">🌊 Ocean</div>
+<div class="cycle-item c2">☀ Evaporation</div>
+<div class="cycle-item c3">☁ Cloud Formation</div>
+<div class="cycle-item c4">🌧 Rainfall</div>
+<div class="cycle-item c5">🏞 Rivers & Lakes</div>
+<div class="cycle-item c6">💧 Groundwater</div>
+<div class="cycle-item c7">🏠 Homes / Labs</div>
+<div class="cycle-item c8">🌱 Plants & Soil</div>
+
+</div>
+
+<!-- FEATURES -->
+
+
+
+<section class="features">
+
+<div class="feature-box">🚿 Take Shorter Showers</div>
+
+<div class="feature-box">🪥 Turn Off Tap While Brushing</div>
+
+<div class="feature-box">🌱 Water Plants in Morning</div>
+
+<div class="feature-box">🚗 Use Bucket Instead of Hose</div>
+
+<div class="feature-box">🔧 Fix Leaking Taps Quickly</div>
+
+<div class="feature-box">🌧 Install Rainwater Harvesting</div>
+
+<div class="feature-box">🏢 Monitor Apartment Water Usage</div>
+
+<div class="feature-box">🏭 Reduce Industrial Water Waste</div>
+
+<div class="feature-box">💧 Reuse Greywater for Gardening</div>
+
+<div class="feature-box">🌍 Protect Rivers & Lakes</div>
+
+<div class="feature-box">📊 Track Weekly Water Reports</div>
+
+<div class="feature-box">🏠 Save Water in Homes</div>
+
+<div class="feature-box">🏫 Promote Water Awareness</div>
+
+<div class="feature-box">♻ Recycle Water Resources</div>
+
+<div class="feature-box">🌊 Support Sustainable Water Use</div>
+
+</section>
+
+<footer>
+<div class="footer-container">
+
+<div class="footer-box">
+<h3>AquaNest</h3>
+<p>
+AquaNest is a smart water management system designed to help users monitor
+water usage, reduce wastage and promote sustainable water practices.
+</p>
+</div>
+
+<div class="footer-box">
+<h3>Navigation</h3>
+<a href="AQUANEST.html"> Home</a>
+<a href="#"> Form</a>
+<a href="aquanest table.html">Table</a>
+<a href="aquanest contact.html"> Contact</a>
+<a href="Auanest tips.html">Tips & Guidance</a>
+</div>
+
+<div class="footer-box">
+<h3>Features</h3>
+<p>💧 Real-time Water Monitoring</p>
+<p>📊 Smart Usage Reports</p>
+<p>⚠ Water Wastage Alerts</p>
+<p>🌱 Water Saving Tips</p>
+<p>📈 User Friendly Dashboard</p>
+</div>
+
+<div class="footer-box">
+<h3>Follow Us</h3>
+<a href="https://instagram.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" style="width:30px;height:30px;margin-right:10px;"></a>
+
+<a href="https://facebook.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width:30px;height:30px;margin-right:10px;"></a>
+
+<a href="https://linkedin.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" style="width:30px;height:30px;"></a>
+</div>
+
+<div class="footer-box">
+<h3>Contact</h3>
+<p>📞 +91 9043992628</p>
+<p>✉ shijarrengaraj2628@gmail.com</p>
+<p>📍 Chennai, Tamil Nadu, India</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 AquaNest Water Management | All Rights Reserved</p>
+<p>
+<a href="#">Privacy Policy</a> |
+<a href="#">Terms of Service</a> |
+<a href="#">Support</a>
+</p>
+<p>
+<a href="#">⬆ Back to Top</a>
+</p>
+</div>
+
+</footer>
+</footer>
+
+<script>
+const tips=[
+"Turn off the tap while brushing your teeth.",
+"Fix leaking taps immediately to save water.",
+"Use a bucket instead of a hose to wash vehicles.",
+"Water plants early in the morning.",
+"Collect rainwater for gardening use.",
+"Reuse RO wastewater for cleaning floors.",
+"Install low-flow shower heads to reduce water usage.",
+"Use washing machines only with full loads.",
+"Store drinking water in bottles to avoid running taps often."
+];
+
+let tipIndex=Math.floor(Math.random()*tips.length);
+
+function changeTip(){
+document.getElementById("dailyTip").innerHTML="💧 "+tips[tipIndex];
+tipIndex=(tipIndex+1)%tips.length;
+}
+
+changeTip();
+
+setInterval(changeTip,5000);
+const sections=document.querySelectorAll(".section-text");
+
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+const pos=sec.getBoundingClientRect().top;
+const screen=window.innerHeight;
+if(pos<screen-100){
+sec.classList.add("show");
+}
+});
+});
+
+const canvas=document.getElementById("waveCanvas");
+const ctx=canvas.getContext("2d");
+
+let width=canvas.width=window.innerWidth;
+let height=canvas.height=window.innerHeight;
+
+let waves=[
+{y:height*0.5,amp:15,len:250,speed:0.005,off:0,color:'rgba(0,150,255,0.1)'},
+{y:height*0.55,amp:20,len:300,speed:0.003,off:0,color:'rgba(0,100,220,0.15)'},
+{y:height*0.6,amp:25,len:350,speed:0.002,off:0,color:'rgba(0,80,180,0.2)'}
+];
+
+function draw(){
+
+ctx.clearRect(0,0,width,height);
+
+waves.forEach(w=>{
+
+ctx.beginPath();
+ctx.moveTo(0,height);
+
+for(let x=0;x<=width;x++){
+
+let y=w.y+Math.sin((x/w.len+w.off)*Math.PI*2)*w.amp;
+ctx.lineTo(x,y);
+
+}
+
+ctx.lineTo(width,height);
+ctx.closePath();
+ctx.fillStyle=w.color;
+ctx.fill();
+
+w.off+=w.speed;
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AquaNest | Water Usage Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* === GLOBAL STYLES === */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+color:white;
+}
+
+/* === WAVE BACKGROUND === */
+
+#waveCanvas {
+position: fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* === NAVBAR === */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#001f3f;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:bold;
+color:#4fc3f7;
+}
+
+.logo img{
+width:40px;
+height:40px;
+border-radius:8px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:600;
+}
+
+.nav-links a:hover{
+color:#4fc3f7;
+}
+
+/* === FORM HEADER === */
+header {
+  text-align: center;
+  padding: 40px;
+  color: black;  /* HEADER TEXT BLACK */
+}
+header h1, header p {
+  color: black;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.3);
+}
+
+/* IMAGE */
+
+.banner{
+width:80%;
+max-width:600px;
+display:block;
+margin:0 auto 30px auto;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.banner:hover{
+transform:scale(1.05);
+}
+
+/* CONTAINER */
+
+.container{
+width:90%;
+max-width:950px;
+margin:30px auto;
+}
+
+.form-card{
+background:linear-gradient(145deg, rgba(245,251,255,0.9), rgba(214,240,255,0.9));
+padding:40px;
+border-radius:25px;
+box-shadow:
+8px 8px 20px rgba(0,0,0,0.25),
+-5px -5px 15px rgba(255,255,255,0.7);
+color:#003366;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.full{
+grid-column:1 / -1;
+}
+
+label{
+font-weight:600;
+font-size:14px;
+color:#003366;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:12px;
+border:1px solid #b3e0ff;
+background:white;
+}
+
+/* WATER SUPPLY */
+
+.supply-box{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+gap:20px;
+}
+
+.supply-card{
+flex:1;
+background:white;
+border-radius:15px;
+padding:25px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+cursor:pointer;
+transition:0.3s;
+}
+
+.supply-card img{
+width:110px;
+transition:0.4s;
+}
+
+.supply-card:hover img{
+transform:scale(1.25);
+}
+
+.supply-card.selected{
+border:3px solid #0072ff;
+box-shadow:0 0 15px #81d4fa;
+}
+
+/* RADIO GROUP */
+
+.radio-group{
+display:flex;
+gap:25px;
+margin-top:10px;
+}
+
+/* DECLARATION FIX */
+
+.declaration{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:20px;
+font-size:14px;
+}
+
+.declaration input{
+width:18px;
+height:18px;
+}
+
+/* BUTTONS */
+
+.button-group{
+display:flex;
+gap:20px;
+margin-top:25px;
+}
+
+button{
+flex:1;
+padding:14px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+}
+
+.submit-btn{
+background:#0072ff;
+color:white;
+}
+
+.clear-btn{
+background:#e6f5ff;
+color:#003366;
+}
+
+/* FOOTER */
+
+footer{
+background:#000d1a;
+padding:60px 20px;
+margin-top:60px;
+color:white;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+width:90%;
+margin:auto;
+}
+
+.footer-box h3{
+color:#4fc3f7;
+margin-bottom:15px;
+}
+
+.footer-box a{
+display:block;
+color:#ddd;
+text-decoration:none;
+margin:6px 0;
+}
+
+.footer-box a:hover{
+color:#4fc3f7;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:40px;
+border-top:1px solid #333;
+padding-top:20px;
+}
+
+.footer-box img:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+@media(max-width:768px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.button-group{
+flex-direction:column;
+}
+
+.supply-box{
+flex-direction:column;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+align-items:flex-start;
+}
+
+}
+@keyframes popup{
+from{
+transform:scale(0.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WATER WAVE CANVAS -->
+<canvas id="waveCanvas"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">
+<img src="AquaNest_Water_Management_Logo.jpg" alt="Logo">
+AquaNest
+</div>
+
+<div class="nav-links">
+<a href="AQUANEST.html"> Home</a>
+<a> <strong> Form</strong></a>
+<a href="aquanest table.html"> Table</a>
+<a href="aquanest contact.html"> Contact</a>
+<a href="Auanest tips.html">  Tips & Guidance</a>
+</div>
+</nav>
+
+<header>
+<h1>💧 Water Usage Registration</h1>
+<p>Smart Data Collection for Smart Water Management</p>
+</header>
+
+<img src="aqua form.png" class="banner">
+
+<div class="container">
+<div class="form-card">
+
+<form id="waterForm">
+
+<div class="grid">
+
+<div>
+<label>Full Name</label>
+<input type="text" required>
+</div>
+
+<div>
+<label>Email Address</label>
+<input type="email" required>
+</div>
+
+<div>
+<label>Mobile Number</label>
+<input type="tel" pattern="[0-9]{10}" required>
+</div>
+
+<div>
+  <label>City / Location</label>
+  <input type="text" id="cityInput" placeholder="Enter your city">
+</div>
+<div id="mapContainer" style="margin-top:20px; display:none;">
+  <iframe 
+    id="cityMap"
+    width="100%" 
+    height="300" 
+    style="border:0;border-radius:15px;" 
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div>
+<label>Daily Water Usage (Liters)</label>
+<input type="number" min="1" required>
+</div>
+
+<div>
+<label>Usage Type</label>
+<select required>
+<option value="">Select</option>
+<option>Lab</option>
+<option>Home</option>
+<option>Industry</option>
+<option>Apartments</option>
+<option>Office</option>
+</select>
+</div>
+
+<!-- WATER SUPPLY -->
+
+<div class="full">
+
+<label>Water Supply Type</label>
+
+<div class="supply-box">
+
+<div class="supply-card" onclick="selectSupply(this,'corporation')">
+<img src="corporation image.png">
+<br>
+<input type="radio" name="supply" id="corporation" required>
+Corporation
+</div>
+
+<div class="supply-card" onclick="selectSupply(this,'borewell')">
+<img src="Borewell image.png">
+<br>
+<input type="radio" name="supply" id="borewell">
+Borewell
+</div>
+
+<div class="supply-card" onclick="selectSupply(this,'tanker')">
+<img src="Tanker image.png">
+<br>
+<input type="radio" name="supply" id="tanker">
+Tanker
+</div>
+
+</div>
+
+</div>
+
+<div class="full">
+<label>Water Availability</label>
+<div class="radio-group">
+<label><input type="radio" name="availability" required> Sufficient</label>
+<label><input type="radio" name="availability"> Shortage</label>
+<label><input type="radio" name="availability"> Irregular</label>
+</div>
+</div>
+
+<div class="full">
+<label>Water Issues (If Any)</label>
+<textarea rows="4"></textarea>
+</div>
+
+<div class="full declaration">
+<input type="checkbox" required>
+<span>I confirm that the above information is correct</span>
+</div>
+
+</div>
+
+<div class="button-group">
+<button type="submit" class="submit-btn">Submit</button>
+<button type="reset" class="clear-btn">Clear</button>
+</div>
+
+</form>
+<div id="tipsPopup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+z-index:999;
+">
+
+<div style="
+background:white;
+color:#003366;
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:400px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+animation:popup 0.4s ease;
+">
+
+<h2>💧 Registration Successful</h2>
+
+<p style="margin:15px 0;">
+Your water usage data has been recorded.
+Click below to view smart water saving tips.
+</p>
+
+<button onclick="openTips()" style="
+padding:12px 20px;
+border:none;
+background:#0072ff;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+">
+View Tips & Guidance
+</button>
+<button onclick="closePopup()" style="
+padding:10px 18px;
+border:none;
+background:#e6f5ff;
+color:#003366;
+border-radius:10px;
+cursor:pointer;
+font-size:14px;
+margin-top:12px;
+">
+⬅ Back
+
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-container">
+
+<div class="footer-box">
+<h3>AquaNest</h3>
+<p>
+AquaNest is a smart water management system designed to help users monitor
+water usage, reduce wastage and promote sustainable water practices.
+</p>
+</div>
+
+<div class="footer-box">
+<h3>Navigation</h3>
+<a href="AQUANEST.html"> Home</a>
+<a href="#"> Form</a>
+<a href="aquanest table.html">Table</a>
+<a href="aquanest contact.html"> Contact</a>
+<a href="Auanest tips.html">Tips & Guidance</a>
+</div>
+
+<div class="footer-box">
+<h3>Features</h3>
+<p>💧 Real-time Water Monitoring</p>
+<p>📊 Smart Usage Reports</p>
+<p>⚠ Water Wastage Alerts</p>
+<p>🌱 Water Saving Tips</p>
+<p>📈 User Friendly Dashboard</p>
+</div>
+
+<div class="footer-box">
+<h3>Follow Us</h3>
+<a href="https://instagram.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" style="width:30px;height:30px;margin-right:10px;"></a>
+
+<a href="https://facebook.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width:30px;height:30px;margin-right:10px;"></a>
+
+<a href="https://linkedin.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" style="width:30px;height:30px;"></a>
+</div>
+
+<div class="footer-box">
+<h3>Contact</h3>
+<p>📞 +91 9043992628</p>
+<p>✉ shijarrengaraj2628@gmail.com</p>
+<p>📍 Chennai, Tamil Nadu, India</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 AquaNest Water Management | All Rights Reserved</p>
+<p>
+<a href="#">Privacy Policy</a> |
+<a href="#">Terms of Service</a> |
+<a href="#">Support</a>
+</p>
+<p>
+<a href="#">⬆ Back to Top</a>
+</p>
+</div>
+
+</footer>
+<script>
+  function closePopup(){
+document.getElementById("tipsPopup").style.display="none";
+}
+ const cityInput = document.getElementById("cityInput");
+const mapContainer = document.getElementById("mapContainer");
+const cityMap = document.getElementById("cityMap");
+
+cityInput.addEventListener("change", function() {
+
+  const city = cityInput.value.trim();
+
+  if(city !== ""){
+
+    const searchQuery = encodeURIComponent(city + " water supply OR lake OR reservoir OR water plant");
+
+    cityMap.src = `https://www.google.com/maps?q=${searchQuery}&output=embed`;
+
+    mapContainer.style.display = "block";
+
+  } else {
+    mapContainer.style.display = "none";
+  }
+
+});
+// === WAVE BACKGROUND (SLOW & SOFT COLORS) ===
+const canvas = document.getElementById('waveCanvas');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+let waves = [
+  { y: height * 0.5, amplitude: 15, wavelength: 250, speed: 0.005, offset: 0, color: 'rgba(0,150,255,0.1)' },
+  { y: height * 0.55, amplitude: 20, wavelength: 300, speed: 0.003, offset: 0, color: 'rgba(0,100,220,0.15)' },
+  { y: height * 0.6, amplitude: 25, wavelength: 350, speed: 0.002, offset: 0, color: 'rgba(0,80,180,0.2)' }
+];
+
+function drawWaves() {
+  ctx.clearRect(0, 0, width, height);
+
+  waves.forEach(wave => {
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+
+    for (let x = 0; x <= width; x++) {
+      let y = wave.y + Math.sin((x / wave.wavelength + wave.offset) * Math.PI * 2) * wave.amplitude;
+      ctx.lineTo(x, y);
+    }
+
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fillStyle = wave.color;
+    ctx.fill();
+
+    wave.offset += wave.speed;
+  });
+
+  requestAnimationFrame(drawWaves);
+}
+
+drawWaves();
+// === FORM LOGIC ===
+document.getElementById("waterForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+document.getElementById("tipsPopup").style.display="flex";
+
+});
+
+function selectSupply(card,id){
+document.querySelectorAll(".supply-card").forEach(c=>{
+c.classList.remove("selected");
+});
+card.classList.add("selected");
+document.getElementById(id).checked=true;
+}
+function openTips(){
+window.location.href="Auanest tips.html";
+}
+</script>
+
+</body>
+</html>

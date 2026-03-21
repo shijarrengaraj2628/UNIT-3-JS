@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Conditionals</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: darkblue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>JavaScript Conditionals</h2>
+
+<input type="number" id="mark" placeholder="Enter your mark">
+<br>
+<button onclick="checkGrade()">Check Grade</button>
+
+<div id="output"></div>
+
+<script>
+
+function checkGrade() {
+
+    let mark = document.getElementById("mark").value;
+
+    if (mark >= 90) {
+        document.getElementById("output").innerHTML = "Grade: A";
+    }
+    else if (mark >= 75) {
+        document.getElementById("output").innerHTML = "Grade: B";
+    }
+    else if (mark >= 50) {
+        document.getElementById("output").innerHTML = "Grade: C";
+    }
+    else {
+        document.getElementById("output").innerHTML = "Fail";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

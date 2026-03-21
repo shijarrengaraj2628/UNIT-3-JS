@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaNest | Smart Water Management</title>
+<link rel="icon" href="AquaNest_Water_Management_Logo.jpg">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+margin:0;
+padding:0;
+background:#ffffff;
+color:#003366;
+
+display:flex;
+flex-direction:column;
+min-height:100vh;
+}
+
+footer{
+margin-top:auto;
+}
+/* NAVBAR */
+nav{
+    background:#0a3d62;
+}
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#001f3f;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:bold;
+color:#4fc3f7;
+}
+
+.logo img{
+width:40px;
+height:40px;
+border-radius:8px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:600;
+}
+
+.nav-links a:hover{
+color:#4fc3f7;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero img{
+width:220px;
+border-radius:20px;
+box-shadow:0 15px 30px rgba(0,0,0,0.4);
+margin-bottom:20px;
+}
+
+.hero h1{
+    color:#003366;
+}
+
+.hero h2{
+    color:#0077b6;
+}
+
+.hero p{
+max-width:800px;
+margin:auto;
+line-height:1.6;
+}
+
+/* SECTION */
+
+.section{
+padding:50px 20px;
+text-align:center;
+}
+
+/* TABLE */
+
+table{
+margin:30px auto;
+width:85%;
+border-collapse:collapse;
+background:linear-gradient(145deg,#f5fbff,#d6f0ff);
+color:#003366;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+th,td{
+padding:15px;
+}
+
+th{
+background:#0072ff;
+color:white;
+}
+
+tr:nth-child(even){
+background:#eef8ff;
+}
+
+/* IMAGE */
+
+.tech-img{
+width:85%;
+max-width:1000px;
+margin-top:20px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+transition:transform 0.4s;
+}
+
+.tech-img:hover{
+transform:scale(1.08);
+}
+
+/* WHY AQUANEST */
+
+.why-section ul{
+max-width:700px;
+margin:auto;
+text-align:left;
+line-height:1.6;
+}
+
+/* WATER TIPS */
+
+.tips{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+width:90%;
+margin:auto;
+padding:40px 0;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 20px rgba(0,0,0,0.4);
+transition:0.4s;
+opacity:0;
+transform:translateY(60px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card h3{
+color:#81d4fa;
+margin-bottom:10px;
+}
+
+/* VIDEOS */
+
+.video-container{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:20px;
+}
+
+iframe{
+border-radius:15px;
+}
+
+/* LOGIN POPUP */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+}
+
+.popup-box{
+background:white;
+color:black;
+padding:30px;
+border-radius:15px;
+width:300px;
+text-align:center;
+}
+
+.popup input{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+.popup button{
+padding:10px 20px;
+background:#0072ff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+footer{
+background:#000d1a;
+padding:70px 20px;
+margin-top:auto;
+color:white;
+width:100%;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+width:95%;
+margin:auto;
+}
+
+.footer-box h3{
+color:#4fc3f7;
+margin-bottom:15px;
+}
+
+.footer-box a{
+display:block;
+color:#ddd;
+text-decoration:none;
+margin:6px 0;
+}
+
+.footer-box a:hover{
+color:#4fc3f7;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:40px;
+border-top:1px solid #333;
+padding-top:20px;
+}
+</style>
+</head>
+
+
+<canvas id="waveCanvas" 
+style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;">
+</canvas>
+<nav>
+
+<div class="logo">
+<img src="AquaNest_Water_Management_Logo.jpg">
+AquaNest
+</div>
+
+<div class="nav-links">
+
+<a><strong> Home</strong></a>
+
+<a href="Aquanest form.html">Form</a>
+
+<a href="aquanest table.html">Table</a>
+
+<a href="aquanest contact.html">Contact</a>
+
+<a href="Auanest tips.html">Tips & Guidance</a>
+
+<a href="#" onclick="openLogin()"> Login</a>
+
+<a href="#" onclick="openRegister()">Register</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<img src="AquaNest_Water_Management_Logo.jpg">
+
+<h1>🌧️ AQUANEST</h1>
+
+<h2>Smart Water Management System</h2>
+
+<p>
+AquaNest is a smart water management app designed to monitor and optimize water usage efficiently.
+</p>
+
+</section>
+
+<section class="section">
+
+<h2>💡 Key Features</h2>
+
+<table>
+
+<tr>
+<th>Feature</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>💧 Real-time Monitoring</td>
+<td>Track water usage instantly for homes and offices.</td>
+</tr>
+
+<tr>
+<td>📊 Daily/Monthly Reports</td>
+<td>View detailed water consumption summaries.</td>
+</tr>
+
+<tr>
+<td>⚠️ Water Wastage Alert</td>
+<td>Get alerts when water usage becomes unusually high.</td>
+</tr>
+
+<tr>
+<td>💡 Water Saving Tips</td>
+<td>Learn practical methods to save water efficiently.</td>
+</tr>
+
+<tr>
+<td>📈 User-friendly Dashboard</td>
+<td>Easily manage and visualize your water data.</td>
+</tr>
+
+</table>
+
+<img src="water_technology image.jpg" class="tech-img">
+</section>
+<!-- WHY AQUANEST -->
+
+<section class="section why-section">
+
+<h2>🌍 Why AquaNest?</h2>
+
+
+<ul>
+<li>💧 Helps track daily water usage easily</li>
+<li>📊 Provides clear water consumption reports</li>
+<li>⚠️ Alerts users when water usage increases</li>
+<li>🌱 Encourages water saving habits</li>
+<li>🏠 Useful for homes, offices and industries</li>
+<li>📈 Makes water management simple and smart</li>
+</ul>
+</section>
+<section class="section">
+
+<h2>💧 Water Saving Tips</h2>
+
+<div class="tips">
+
+<div class="card">
+<h3>🚿 Short Showers</h3>
+<p>Reduce shower time to save water daily.</p>
+</div>
+
+<div class="card">
+<h3>🚰 Fix Leaks</h3>
+<p>Repair leaking taps immediately.</p>
+</div>
+
+<div class="card">
+<h3>🌱 Smart Plant Watering</h3>
+<p>Water plants early morning.</p>
+</div>
+
+<div class="card">
+<h3>🧺 Full Load Washing</h3>
+<p>Use washing machine with full load.</p>
+</div>
+
+<div class="card">
+<h3>🚗 Bucket Wash</h3>
+<p>Use bucket for washing vehicles.</p>
+</div>
+
+<div class="card">
+<h3>🌧 Rainwater Harvesting</h3>
+<p>Collect rainwater for reuse.</p>
+</div>
+
+<div class="card">
+<h3>🚿 Turn Off Tap</h3>
+<p>Close tap while brushing.</p>
+</div>
+
+<div class="card">
+<h3>🍽 Efficient Dishwashing</h3>
+<p>Wash dishes in basin.</p>
+</div>
+
+<div class="card">
+<h3>🏡 Reuse Water</h3>
+<p>Reuse RO waste water.</p>
+</div>
+
+<div class="card">
+<h3>🌍 Spread Awareness</h3>
+<p>Encourage others to save water.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- VIDEOS -->
+
+<section class="section">
+
+<h2>🎥 Reference Videos</h2>
+
+<div class="video-container">
+
+<iframe width="450" height="250"
+src="https://www.youtube.com/embed/WkWVZ41kUgA"></iframe>
+
+<iframe width="450" height="250"
+src="https://www.youtube.com/embed/w7Xryn3-i70"></iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-container">
+
+<div class="footer-box">
+<h3>AquaNest</h3>
+<p>
+AquaNest is a smart water management system designed to help users monitor
+water usage, reduce wastage and promote sustainable water practices.
+</p>
+</div>
+
+<div class="footer-box">
+<h3>Navigation</h3>
+<a href="#"> Home</a>
+<a href="Aquanest form.html"> Form</a>
+<a href="aquanest table.html">Table</a>
+<a href="aquanest contact.html"> Contact</a>
+<a href="Auanest tips.html"> Tips & Guidance</a>
+</div>
+
+<div class="footer-box">
+<h3>Features</h3>
+<p>💧 Real-time Water Monitoring</p>
+<p>📊 Smart Usage Reports</p>
+<p>⚠ Water Wastage Alerts</p>
+<p>🌱 Water Saving Tips</p>
+<p>📈 User Friendly Dashboard</p>
+</div>
+
+<div class="footer-box">
+<h3>Follow Us</h3>
+<!-- Real social media logos -->
+<a href="https://instagram.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" style="width:30px; height:30px; margin-right:10px; transition:0.3s;"></a>
+
+<a href="https://facebook.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width:30px; height:30px; margin-right:10px; transition:0.3s;"></a>
+
+<a href="https://linkedin.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" style="width:30px; height:30px; transition:0.3s;"></a>
+</div>
+
+<div class="footer-box">
+<h3>Contact</h3>
+<p>📞 +91 9043992628</p>
+<p>✉ shijarrengaraj2628@gmail.com</p>
+<p>📍 Chennai, Tamil Nadu, India</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>© 2026 AquaNest Water Management | All Rights Reserved</p>
+
+<p>
+<a href="#">Privacy Policy</a> |
+<a href="#">Terms of Service</a> |
+<a href="#">Support</a>
+</p>
+
+<p>
+<a href="#">⬆ Back to Top</a>
+</p>
+
+</div>
+
+</footer>
+
+<!-- OPTIONAL: Hover effect for logos -->
+<style>
+.footer-box img:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+</style>
+<!-- LOGIN POPUP -->
+<div id="loginBox" class="popup">
+  <div class="popup-box">
+    <h3>🔑 Login</h3>
+    <input type="text" id="loginPhone" placeholder="Enter Mobile No">
+    <button onclick="sendOTP()">Send OTP</button>
+    <input type="number" id="otp" placeholder="Enter OTP">
+    <button onclick="verifyOTP()">Verify OTP</button>
+    <button onclick="closePopup()">⬅ Back</button>
+  </div>
+</div>
+
+<!-- REGISTER POPUP -->
+<div id="registerBox" class="popup">
+  <div class="popup-box">
+    <h3>📝 Register</h3>
+    <input type="text" id="regName" placeholder="Your Name">
+    <input type="text" id="regPhone" placeholder="Mobile No">
+    <button onclick="sendOTP()">Send OTP</button>
+    <input type="number" id="otp" placeholder="Enter OTP">
+    <button onclick="verifyOTP()">Verify OTP</button>
+    <button onclick="closePopup()">⬅ Back</button>
+  </div>
+</div>
+<script>
+// === WAVE BACKGROUND (SLOW & SOFT COLORS) ===
+const canvas = document.getElementById('waveCanvas');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+let waves = [
+  { y: height * 0.5, amplitude: 15, wavelength: 250, speed: 0.005, offset: 0, color: 'rgba(0,150,255,0.1)' },
+  { y: height * 0.55, amplitude: 20, wavelength: 300, speed: 0.003, offset: 0, color: 'rgba(0,100,220,0.15)' },
+  { y: height * 0.6, amplitude: 25, wavelength: 350, speed: 0.002, offset: 0, color: 'rgba(0,80,180,0.2)' }
+];
+
+function drawWaves() {
+  ctx.clearRect(0, 0, width, height);
+
+  waves.forEach(wave => {
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+
+    for (let x = 0; x <= width; x++) {
+      let y = wave.y + Math.sin((x / wave.wavelength + wave.offset) * Math.PI * 2) * wave.amplitude;
+      ctx.lineTo(x, y);
+    }
+
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fillStyle = wave.color;
+    ctx.fill();
+
+    wave.offset += wave.speed;
+  });
+
+  requestAnimationFrame(drawWaves);
+}
+
+drawWaves();
+/* CARD SCROLL ANIMATION */
+
+const cards=document.querySelectorAll(".card");
+
+function revealCards(){
+
+cards.forEach(card=>{
+
+const top=card.getBoundingClientRect().top;
+const screenHeight=window.innerHeight;
+
+if(top<screenHeight-100){
+card.classList.add("show");
+}else{
+card.classList.remove("show");
+}
+
+});
+
+}
+
+window.addEventListener("scroll",revealCards);
+
+/* OTP */
+
+let generatedOTP;
+
+function openLogin(){
+document.getElementById("loginBox").style.display="flex";
+}
+
+function openRegister(){
+document.getElementById("registerBox").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("registerBox").style.display="none";
+}
+
+function sendOTP(){
+generatedOTP=Math.floor(1000+Math.random()*9000);
+alert("Your OTP: "+generatedOTP);
+}
+
+function verifyOTP(){
+
+let entered=document.getElementById("otp").value;
+
+if(entered==generatedOTP){
+alert("Login Successful ✅");
+closePopup();
+}
+else{
+alert("Invalid OTP ❌");
+}
+
+}
+
+window.onload=function(){
+alert("Welcome to AquaNest Smart Water Management System 💧");
+}
+
+</script>
+
+</body>
+</html>   
